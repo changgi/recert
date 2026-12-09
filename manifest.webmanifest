@@ -1,0 +1,22 @@
+{
+  "name": "recert",
+  "short_name": "Recert",
+  "description": "법정교육·자격 이수의 유효기간과 필수 과정을 여덟 신호로 판정합니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#22304d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

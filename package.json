@@ -1,0 +1,13 @@
+{
+  "name": "recert",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recert — 법정교육·자격 이수 대장의 필수 이수·유효기간·재이수 시점·증빙·이수시간·대상자·이수일·필수 구분을 여덟 신호로 판정하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/recert.test.js",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  }
+}

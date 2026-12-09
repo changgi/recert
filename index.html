@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recert — 이 이수는 아직 유효한가</title>
+<meta name="description" content="법정교육·자격 이수 대장을 붙여넣으면 사람마다 필수 과정 이수·유효기간·재이수 시점·증빙·이수시간·대상자·이수일·필수 구분을 여덟 신호로 견주어 만료된 자격과 빈 과정을 행 번호로 짚어 줍니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/recert/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Recert">
+<meta property="og:title" content="이 이수는 아직 유효한가">
+<meta property="og:description" content="필수 이수·유효기간·재이수 시점·증빙·이수시간·대상자·이수일·필수 구분을 여덟 신호로. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/recert/">
+<meta property="og:image" content="https://changgi.github.io/recert/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recert 화면 — 대상자별 필수 이수와 만료">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:name" content="Recert — 이 이수는 아직 유효한가">
+<meta name="twitter:title" content="Recert — 이 이수는 아직 유효한가">
+<meta name="twitter:description" content="만료된 자격과 비어 있는 필수 과정을 행 번호로. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/recert/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a4b1f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">이수 대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Recert 홈">
+      <span class="brand__mark" aria-hidden="true">RC</span>
+      <span class="brand__name"><b>Recert</b><span>교육 이수 유효성 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">이수 대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#people">사람</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Training expires quietly</p>
+      <h1 id="hero-title">이 이수는<br>아직 유효한가</h1>
+      <p class="lede">법정교육·자격 이수 대장을 그대로 넣으면 사람마다 여덟 신호 — 필수 과정을 들었는지, 유효기간이 남았는지, 만료 전에 다시 들었는지, 증빙이 있는지, 이수시간이 채워졌는지, 대상자가 빠지지 않았는지, 이수일이 맞는지, 필수와 선택이 구분됐는지 — 를 견주어 만료된 자격과 비어 있는 과정을 행 번호로 짚습니다. 유효기간은 조용히 지나갑니다. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 기준</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>90</b><span>일 전 도래</span></li>
+        <li><b>3</b><span>필수 과정</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 이수 대장 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록관 2026년 이수 대장</b>
+        <span>8명 · 33건 · 필수 3과정</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">F</span>
+          <span class="specimen__num">59.7</span>
+          <span class="specimen__unit">/ 100<br>지적 13건</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>필수 이수</li>
+          <li data-on="0"><i></i>유효기간</li>
+          <li data-on="0"><i></i>재이수 시점</li>
+          <li><i></i>이수시간</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>사람</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>김서연</td><td>만료 2과목</td></tr>
+            <tr><td>이도현</td><td>청렴 미이수</td></tr>
+            <tr><td>정하람</td><td>재이수 지연</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>만료 <b>2</b></span><span>미이수 <b>2</b></span><span>높음 <b>6</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 이수 대장</p>
+      <h2 id="input-title">이수 대장을 그대로 넣으세요</h2>
+      <p class="sec__lede">머리글 한 줄과 이수 기록 한 건마다 한 줄이면 됩니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 그대로 붙여넣어도 됩니다. 사번이 같은 줄끼리 한 사람으로 묶고, 과정 이름이 같은 줄끼리 한 과목으로 묶어 가장 최근 이수를 봅니다. 대장은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>법정교육·자격 이수 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 만료가 섞인 대장</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 모두 유효한 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">법정교육·자격 이수 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 사번, 성명, 과정, 이수일, 유효기간, 필수, 이수시간, 증빙번호, 기관, 비고. 유효기간은 12개월·2년 또는 2028-06-30처럼 적습니다. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 사람은 지금 자격을 갖췄는가</h2>
+      <p class="sec__lede">신호별 점수는 이수 기록과 사람마다의 충족 비율을 합한 값입니다. 여기에 높은 지적이 붙은 사람의 비율만큼 감점을 적용합니다 — 자격이 끊긴 사람이 한 명이라도 있으면 평균이 높아도 명단을 그대로 올릴 수 없기 때문입니다. 점수와 별도로, 높은 지적은 교육 계획 전에 반드시 고칩니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>이수 유효성 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <p class="penalty" id="penalty-note">—</p>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="people" class="sec" aria-labelledby="people-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 사람</p>
+      <h2 id="people-title">누구의 자격이 끊겼나</h2>
+      <p class="sec__lede">막대 하나가 사람 한 명이고, 길이는 그 사람이 지금 유효하게 가진 필수 과정의 비율입니다. 짧은 막대부터 보면 교육 계획이 가장 급한 사람이 먼저 나옵니다. 표는 사람마다 필수·유효·만료·도래 과목 수를 나란히 놓습니다.</p>
+    </div>
+
+    <ul class="kpis">
+      <li class="kpi"><b id="k-people">0</b><span>대상 인원</span></li>
+      <li class="kpi"><b id="k-records">0</b><span>이수 기록</span></li>
+      <li class="kpi"><b id="k-courses">0</b><span>필수 과정</span></li>
+      <li class="kpi"><b id="k-expired">0</b><span>만료</span></li>
+    </ul>
+
+    <div class="panel">
+      <div class="panel__head"><h3>사람별 유효율</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="record-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>필수 전부 유효</li>
+        <li data-k="watch"><i></i>일부 만료·도래</li>
+        <li data-k="tight"><i></i>절반 이하</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>대상자별 자격</h3><span class="panel__note" id="chain-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="chain-table">
+          <thead><tr><th>사번</th><th>성명</th><th>필수</th><th>유효</th><th>만료</th><th>도래</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="chain-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번 분기에 채울 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 만료는 다시 들으면 풀리고, 미이수는 다음 교육 일정에 넣으면 풀립니다. 도래(90일 안에 끝나는 자격)는 아직 실패가 아니지만, 지금 명단에 올려 두지 않으면 다음 분기에 만료로 바뀝니다.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(대상 인원, 이수 기록 수, 적용한 규칙과 그 근거)을 함께 적습니다. 이 보고서는 교육을 대신 이수하지 않고, 교육 계획과 감사 자료에 올릴 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 기준</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>자격은 이수일과 유효기간으로 끝난다</h3>
+        <p>「개인정보 보호법」 제29조(개인정보 취급자의 교육), 「공공기록물 관리에 관한 법률」 시행령 제85조(기록물관리 전문요원의 보수교육), 「부패방지 및 국민권익위원회의 설치와 운영에 관한 법률」의 청렴 교육은 정해진 주기로 다시 이수하게 합니다. 이 도구는 이수일 + 유효기간(개월) 또는 적힌 만료일로 끝나는 날을 계산해, 오늘 기준으로 남았는지 봅니다. 만료까지 90일 안이면 ‘도래’로 따로 세어 아직 실패로 치지 않습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>필수는 사람 모두에게 있다</h3>
+        <p>대장에 ‘필수’로 적힌 과정은 대상자 전원이 들어야 하는 것으로 봅니다. 표시가 하나도 없으면 대장의 모든 과정을 필수로 봅니다. 과정 이름은 공백·가운뎃점·괄호와 ‘교육/과정’ 꼬리를 지우고 묶으므로, 표기가 조금 달라도 같은 과목으로 셉니다. 다시 이수한 기록이 있으면 가장 최근 것을 봅니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>대장은 남지 않는다</h3>
+        <p>붙여넣은 대장은 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관의 가상 인물과 가상 이수 기록입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 대장에 적힌 값만 봅니다. 수료증이 실제로 발급됐는지, 교육이 기관의 인정 과정인지, 대체 과목으로 인정되는지, 대상자 명단이 완전한지는 확인하지 못합니다. 기관의 교육 규정이 이 기준과 다르면 기관 규정을 먼저 따르세요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Recert</strong>
+        <p>법정교육·자격 이수 대장을 필수 이수·유효기간·재이수 시점·증빙·이수시간·대상자·이수일·필수 구분의 여덟 신호로 판정하고, 만료된 자격과 빈 과정을 행 번호로 짚는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/recert">GitHub 저장소</a>
+        <a href="https://github.com/changgi/recert/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/recert/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 대장을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>

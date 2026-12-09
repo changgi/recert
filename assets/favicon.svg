@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recert">
+<rect width="64" height="64" rx="13" fill="#22304d"/>
+<rect x="12" y="11" width="34" height="42" rx="4" fill="#f6f3e9"/>
+<rect x="18" y="19" width="22" height="3" rx="1.5" fill="#8a8f9c"/>
+<rect x="18" y="26" width="16" height="3" rx="1.5" fill="#8a8f9c"/>
+<circle cx="45" cy="42" r="11" fill="#a13f26"/>
+<path d="M39.5 42l3.6 3.6 7.6-7.6" stroke="#f6f3e9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
