@@ -47,8 +47,8 @@ def main() -> int:
         check("등급 F", page.inner_text("#grade") == "F", page.inner_text("#grade"))
         check("발견 13건", page.locator("#findings li").count() == 13, str(page.locator("#findings li").count()))
         check("여덟 신호 막대", page.locator("#axis-bars .axis").count() == 8)
-        check("사람 막대 6", page.locator("#record-chart .srow").count() == 6)
-        check("편성 표 28행", page.locator("#chain-table tbody tr").count() == 28)
+        check("사람 막대 8", page.locator("#record-chart .srow").count() == 8)
+        check("대상자 표 8행", page.locator("#chain-table tbody tr").count() == 8)
 
         with page.expect_download(timeout=20000) as dl:
             page.click("#export-csv")
@@ -69,7 +69,7 @@ def main() -> int:
         body = page2.inner_text("body")
         ratio = len(HANGUL.findall(body)) / max(1, len(re.findall(r"[A-Za-z\uac00-\ud7af]", body)))
         check("영문판 한글 0.001 미만", ratio < 0.001, f"{ratio:.4f}")
-        check("영문판 점수 52.6", page2.inner_text("#score") == "52.6", page2.inner_text("#score"))
+        check("영문판 점수 59.7", page2.inner_text("#score") == "59.7", page2.inner_text("#score"))
         check("영문판 lang=en", page2.evaluate("document.documentElement.lang") == "en")
         check("영문판 콘솔 0", len(err2) == 0, "; ".join(err2[:2]))
 

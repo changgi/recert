@@ -13,14 +13,14 @@ export const RULE_DATE = "2026-12-09";
 export const SOON_DAYS = 90;
 
 export const AXES = [
-  { key: "required", ko: "필수 이수", en: "Required courses", max: 20 },
-  { key: "valid", ko: "유효기간", en: "Still valid", max: 18 },
-  { key: "refresh", ko: "재이수 시점", en: "Refreshed in time", max: 12 },
+  { key: "required", ko: "필수 이수", en: "Required", max: 20 },
+  { key: "valid", ko: "유효기간", en: "Valid", max: 18 },
+  { key: "refresh", ko: "재이수 시점", en: "Retake", max: 12 },
   { key: "evidence", ko: "증빙", en: "Evidence", max: 10 },
-  { key: "hours", ko: "이수시간", en: "Course hours", max: 8 },
+  { key: "hours", ko: "이수시간", en: "Hours", max: 8 },
   { key: "people", ko: "대상자", en: "People", max: 12 },
-  { key: "dates", ko: "이수일", en: "Completion dates", max: 12 },
-  { key: "designation", ko: "필수 구분", en: "Designation", max: 8 },
+  { key: "dates", ko: "이수일", en: "Dates", max: 12 },
+  { key: "designation", ko: "필수 구분", en: "Marking", max: 8 },
 ];
 
 const COLS = {

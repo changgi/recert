@@ -524,13 +524,13 @@ footer { padding: 40px 0 34px; background: #ebe6d8; border-top: 1px solid var(--
 .axes { display: grid; gap: 10px; }
 .axis {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) 84px;
+  grid-template-columns: 92px minmax(0, 1fr) 84px;
   gap: 12px;
   align-items: center;
   font-size: 14px;
   min-height: 34px;
 }
-.axis__name { font-weight: 700; color: var(--ink-2); }
+.axis__name { font-weight: 700; color: var(--ink-2); word-break: keep-all; hyphens: none; }
 .axis__track { height: 10px; border-radius: 999px; background: var(--rule-2); overflow: hidden; }
 .axis__track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--navy), #3f7a66); }
 .axis[data-on="0"] .axis__track i { background: var(--signal); opacity: 0.55; }
